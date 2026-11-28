@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario diagnóstico U1 · Gestión Ambiental (TGAM)</title>
+<style>
+  :root { --guinda:#611232; --guinda-claro:#f6eef1; --gris:#555; --borde:#ddd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; color:#222; background:#fafafa; line-height:1.5; }
+  header { background:var(--guinda); color:#fff; padding:20px 16px; text-align:center; }
+  header h1 { margin:0; font-size:1.4rem; }
+  header p { margin:6px 0 0; font-size:.95rem; opacity:.9; }
+  main { max-width:800px; margin:0 auto; padding:16px; }
+  .caja { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:16px 20px; margin-bottom:16px; }
+  .intro { background:var(--guinda-claro); border-left:5px solid var(--guinda); }
+  h2 { color:var(--guinda); font-size:1.1rem; margin-top:0; }
+  label.campo { display:block; font-weight:600; margin:10px 0 4px; }
+  input[type=text], textarea { width:100%; padding:8px; border:1px solid #bbb; border-radius:6px; font-size:1rem; font-family:inherit; }
+  textarea { min-height:70px; }
+  .pregunta p.enunciado { font-weight:600; margin:0 0 8px; }
+  .pregunta label.opcion { display:block; padding:6px 8px; border-radius:6px; cursor:pointer; }
+  .pregunta label.opcion:hover { background:var(--guinda-claro); }
+  .pendiente { border-color:#c0392b; box-shadow:0 0 0 2px #f5c6c0; }
+  button { background:var(--guinda); color:#fff; border:none; border-radius:6px; padding:12px 24px; font-size:1rem; cursor:pointer; }
+  button:hover { opacity:.9; }
+  #aviso { color:#c0392b; font-weight:600; margin-top:10px; }
+  #confirmacion { display:none; text-align:center; }
+  #confirmacion .sello { border:3px solid var(--guinda); border-radius:10px; padding:20px; margin:16px 0; background:#fff; }
+  #confirmacion table { margin:12px auto; border-collapse:collapse; text-align:left; }
+  #confirmacion td { padding:6px 12px; border-bottom:1px solid var(--borde); }
+  #confirmacion td:first-child { font-weight:600; color:var(--guinda); }
+  .folio { font-size:1.3rem; font-weight:700; letter-spacing:1px; color:var(--guinda); }
+  footer { text-align:center; font-size:.8rem; color:var(--gris); padding:16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cuestionario diagnóstico · Unidad 1</h1>
+  <p>Gestión Ambiental (TGAM) · Ingeniería en Tecnología Ambiental · UnADM</p>
+</header>
+
+<main>
+
+<section id="formulario">
+
+  <div class="caja intro">
+    <h2>Antes de empezar</h2>
+    <p>Este cuestionario explora lo que ya sabes de legislación y normatividad ambiental en México. <strong>No se califica el acierto</strong>: se valora que lo respondas completo.</p>
+    <p>Responde con tus conocimientos actuales, <strong>sin consultar fuentes ni herramientas de IA</strong>. Tiempo estimado: 15 a 20 minutos.</p>
+    <p>Al terminar aparecerá una <strong>pantalla de confirmación con folio</strong>: captúrala e intégrala en tu documento TGAM_A1_U1_XXYZ.</p>
+  </div>
+
+  <div class="caja">
+    <h2>Tus datos</h2>
+    <label class="campo" for="nombre">Nombre completo</label>
+    <input type="text" id="nombre" autocomplete="name">
+    <label class="campo" for="matricula">Matrícula</label>
+    <input type="text" id="matricula">
+  </div>
+
+  <div id="preguntas"></div>
+
+  <div class="caja">
+    <button type="button" id="enviar">Enviar respuestas</button>
+    <div id="aviso"></div>
+  </div>
+
+</section>
+
+<section id="confirmacion">
+  <div class="sello">
+    <h2>✔ Cuestionario enviado</h2>
+    <p>Captura esta pantalla completa e intégrala en tu documento de la Actividad 1.</p>
+    <p class="folio" id="c-folio"></p>
+    <table>
+      <tr><td>Nombre</td><td id="c-nombre"></td></tr>
+      <tr><td>Matrícula</td><td id="c-matricula"></td></tr>
+      <tr><td>Fecha y hora</td><td id="c-fecha"></td></tr>
+      <tr><td>Preguntas respondidas</td><td id="c-respondidas"></td></tr>
+      <tr><td>Aciertos (orientativo, no se califica)</td><td id="c-aciertos"></td></tr>
+    </table>
+    <p>Siguiente paso: consulta la <strong>Bibliografía de consulta – Semana 1</strong> en el aula y entrega tu PDF en el espacio de la actividad.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Unidad 1. Actividad 1. Problemas locales y globales mediante el abordaje de la Gestión Ambiental · Figura académica: Dr. Tizoc Fernando Huerta García
+</footer>
+
+<script>
+// Banco de preguntas. "c" = índice de la opción correcta (solo para el conteo orientativo).
+const PREGUNTAS = [
+  { t: "¿Qué artículo de la Constitución Política de los Estados Unidos Mexicanos reconoce el derecho de toda persona a un medio ambiente sano?",
+    o: ["Artículo 3.º", "Artículo 4.º", "Artículo 27", "Artículo 123"], c: 1 },
+  { t: "¿Cuál es la ley marco de la política ambiental en México?",
+    o: ["Ley de Aguas Nacionales", "Ley General de Cambio Climático", "Ley General del Equilibrio Ecológico y la Protección al Ambiente (LGEEPA)", "Ley Federal de Responsabilidad Ambiental"], c: 2 },
+  { t: "¿Qué dependencia federal es la encargada de conducir la política ambiental del país?",
+    o: ["SEMARNAT", "SADER", "SENER", "SEDATU"], c: 0 },
+  { t: "¿Qué institución se encarga de la inspección y vigilancia del cumplimiento de la normatividad ambiental federal?",
+    o: ["CONAGUA", "CONANP", "INEGI", "PROFEPA"], c: 3 },
+  { t: "Una empresa planea construir una carretera que atravesará un humedal. ¿Qué instrumento de la política ambiental debe tramitar antes de iniciar la obra?",
+    o: ["Auditoría ambiental voluntaria", "Evaluación del impacto ambiental", "Ordenamiento ecológico del territorio", "Instrumento económico"], c: 1 },
+  { t: "Para saber cuál es el límite máximo permisible de contaminantes en la descarga de aguas residuales de una industria, ¿qué documento consultarías?",
+    o: ["Una Norma Oficial Mexicana (NOM)", "El Plan Nacional de Desarrollo", "Un programa de educación ambiental", "El reglamento interior de SEMARNAT"], c: 0 },
+  { t: "El principio de que quien realice obras o actividades que afecten el ambiente debe asumir los costos de prevenirlo, mitigarlo o repararlo, se conoce como:",
+    o: ["Principio precautorio", "Desarrollo sustentable", "Quien contamina paga", "Participación social"], c: 2 },
+  { t: "¿Qué instrumento regula o induce el uso del suelo y las actividades productivas de un territorio para proteger el ambiente?",
+    o: ["Evaluación del impacto ambiental", "Ordenamiento ecológico del territorio", "Norma Oficial Mexicana", "Autorregulación"], c: 1 },
+  { t: "En México, las atribuciones en materia ambiental se distribuyen entre:",
+    o: ["Solo el gobierno federal", "El gobierno federal y los organismos internacionales", "Solo los estados y municipios", "La Federación, las entidades federativas y los municipios"], c: 3 },
+  { t: "En tu municipio, el servicio de limpia, recolección y disposición de residuos sólidos urbanos corresponde principalmente a:",
+    o: ["El municipio", "La PROFEPA", "La CONAGUA", "La SEMARNAT"], c: 0 },
+  { t: "La administración de las aguas nacionales y la expedición de concesiones para su uso corresponden a:",
+    o: ["CONANP", "PROFEPA", "CONAGUA", "Los municipios"], c: 2 },
+  { t: "Una empresa decide, de manera voluntaria, revisar sus procesos para mejorar su desempeño ambiental más allá de lo que exige la ley. ¿Qué instrumento está aplicando?",
+    o: ["Evaluación del impacto ambiental", "Ordenamiento ecológico", "Autorregulación y auditoría ambiental", "Instrumento económico"], c: 2 }
+];
+
+const ABIERTA = "Describe en 2 o 3 líneas una problemática ambiental que observes en tu localidad (municipio y estado).";
+
+// Construcción del formulario
+const cont = document.getElementById("preguntas");
+PREGUNTAS.forEach((p, i) => {
+  const div = document.createElement("div");
+  div.className = "caja pregunta";
+  div.id = "p" + i;
+  let html = '<p class="enunciado">' + (i + 1) + ". " + p.t + "</p>";
+  p.o.forEach((op, j) => {
+    html += '<label class="opcion"><input type="radio" name="q' + i + '" value="' + j + '"> ' + op + "</label>";
+  });
+  div.innerHTML = html;
+  cont.appendChild(div);
+});
+const divA = document.createElement("div");
+divA.className = "caja pregunta";
+divA.id = "pA";
+divA.innerHTML = '<p class="enunciado">' + (PREGUNTAS.length + 1) + ". " + ABIERTA + '</p><textarea id="abierta"></textarea>';
+cont.appendChild(divA);
+
+// Folio corto a partir de los datos y la hora
+function folio(texto) {
+  let h = 0;
+  for (let k = 0; k < texto.length; k++) { h = (h * 31 + texto.charCodeAt(k)) >>> 0; }
+  return "TGAM-U1-" + h.toString(36).toUpperCase().padStart(7, "0").slice(-7);
+}
+
+document.getElementById("enviar").addEventListener("click", () => {
+  const nombre = document.getElementById("nombre").value.trim();
+  const matricula = document.getElementById("matricula").value.trim();
+  const abierta = document.getElementById("abierta").value.trim();
+  const aviso = document.getElementById("aviso");
+  document.querySelectorAll(".pendiente").forEach(e => e.classList.remove("pendiente"));
+
+  let faltan = 0, aciertos = 0;
+  if (!nombre) { document.getElementById("nombre").classList.add("pendiente"); faltan++; }
+  if (!matricula) { document.getElementById("matricula").classList.add("pendiente"); faltan++; }
+  PREGUNTAS.forEach((p, i) => {
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    if (!sel) { document.getElementById("p" + i).classList.add("pendiente"); faltan++; }
+    else if (Number(sel.value) === p.c) { aciertos++; }
+  });
+  if (abierta.length < 20) { document.getElementById("pA").classList.add("pendiente"); faltan++; }
+
+  if (faltan > 0) {
+    aviso.textContent = "Faltan " + faltan + " campo(s) por responder. Revisa los recuadros marcados en rojo.";
+    return;
+  }
+
+  const ahora = new Date();
+  const fecha = ahora.toLocaleString("es-MX", { dateStyle: "long", timeStyle: "short" });
+  document.getElementById("c-folio").textContent = "Folio: " + folio(nombre + matricula + ahora.toISOString());
+  document.getElementById("c-nombre").textContent = nombre;
+  document.getElementById("c-matricula").textContent = matricula;
+  document.getElementById("c-fecha").textContent = fecha;
+  document.getElementById("c-respondidas").textContent = (PREGUNTAS.length + 1) + " de " + (PREGUNTAS.length + 1);
+  document.getElementById("c-aciertos").textContent = aciertos + " de " + PREGUNTAS.length;
+
+  document.getElementById("formulario").style.display = "none";
+  document.getElementById("confirmacion").style.display = "block";
+  window.scrollTo(0, 0);
+});
+</script>
+
+</body>
+</html>
